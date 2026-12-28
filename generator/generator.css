@@ -1,0 +1,49 @@
+/* Дополнения к ../style.css для страницы генератора */
+:root { --err: #c62828; --warn: #b26a00; --ok: #2e7d32; }
+.wrap.wide { max-width: 1200px; }
+.box { border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin: 18px 0; background: var(--bg); }
+.box h2 { margin-top: 0; }
+label { display: block; margin-bottom: 12px; font-weight: 500; }
+input[type=text], input[type=password], select, textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff;
+}
+textarea { resize: vertical; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+button.small { padding: 4px 10px; font-size: 13px; }
+button.link { background: none; color: var(--text); padding: 0; font-weight: 400; }
+button.link:hover { color: var(--accent); }
+button.icon { background: none; color: var(--muted); padding: 2px 7px; font-size: 15px; border: 1px solid var(--line); }
+button.icon:hover { color: var(--accent); border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: wait; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row input { flex: 1; min-width: 220px; margin: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.group { font-weight: 500; margin: 0 0 6px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
+.checks label { font-weight: 400; margin: 0; }
+details { margin-bottom: 12px; }
+summary { cursor: pointer; color: var(--accent); }
+#preview { max-width: 220px; max-height: 220px; display: block; margin-bottom: 12px; border-radius: 8px; }
+#progress { margin-left: 12px; }
+
+.platform h2 { margin: 0 0 8px; }
+.langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 22px; }
+.lang-head { display: flex; justify-content: space-between; align-items: center; }
+.lang-head h3 { margin: 4px 0 8px; }
+.field { margin-bottom: 10px; }
+.fname { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+.item { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.item input, .item textarea { margin: 0; }
+.count { font-size: 12px; color: var(--muted); min-width: 60px; text-align: right; font-variant-numeric: tabular-nums; }
+.count.over { color: var(--err); font-weight: 700; }
+.count.rec { color: var(--warn); }
+.issue { font-size: 13px; margin: 2px 0; }
+.issue.error { color: var(--err); }
+.issue.warning { color: var(--warn); }
+.ok { color: var(--ok); } .bad { color: var(--err); }
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1f2328; color: #fff;
+  padding: 10px 18px; border-radius: 8px; max-width: 90vw; z-index: 10; }
+#toast.error { background: var(--err); }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .langs { grid-template-columns: 1fr; } }
